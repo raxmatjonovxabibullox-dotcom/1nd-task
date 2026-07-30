@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Sayt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            transition: background 0.5s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 24px;
+            margin-bottom: 20px;
+            min-height: 60px;
+        }
+
+        button {
+            background-color: #ffffff;
+            color: #333333;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #f0f0f0;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1 id="quote">Tugmani bosing va tasodifiy natijani ko'ring!</h1>
+        <button onclick="generateRandom()">Random qilish</button>
+    </div>
+
+    <script>
+        // Tasodifiy matnlar ro'yxati
+        const quotes = [
+            "Bugun siz uchun omadli kun bo'lishi mumkin! 🌟",
+            "Yangi bilimlar olishdan aslo to'xtamang! 🚀",
+            "Harakatda barak bor! 💪",
+            "Muvaffaqiyat - bu kichik qadamlarning yig'indisi. 🎯",
+            "Yaxshi kayfiyat doimo hamrohingiz bo'lsin! 😊"
+        ];
+
+        // Tasodifiy rang yaratish funksiyasi
+        function getRandomColor() {
+            const letters = '0123456789ABCDEF';
+            let color = '#';
+            for (let i = 0; i < 6; i++) {
+                color += letters[Math.floor(Math.random() * 16)];
+            }
+            return color;
+        }
+
+        // Asosiy random funksiyasi
+        function generateRandom() {
+            // 1. Matnni o'zgartirish
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById('quote').innerText = quotes[randomIndex];
+
+            // 2. Fon rangini tasodifiy gradientga o'zgartirish
+            const color1 = getRandomColor();
+            const color2 = getRandomColor();
+            document.body.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
+        }
+    </script>
+
+</body>
+</html>
