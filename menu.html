@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evos - Menyu | Mazali taomlar</title>
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --primary-green-hover: #1b5e20;
+            --dark-color: #1A1A1A;
+            --light-bg: #F8F9FA;
+            --gray-text: #666666;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--dark-color);
+            color: var(--white);
+            font-size: 13px;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .btn-order {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Page Banner - relative qilib to'g'irlandi */
+        .page-banner {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary-green);
+        }
+
+        .page-banner p {
+            color: #b0b0b0;
+            font-size: 16px;
+        }
+
+        /* Menu Section */
+        .menu-container {
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 200px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-text);
+            font-weight: 600;
+        }
+
+        .menu-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .menu-desc {
+            font-size: 14px;
+            color: var(--gray-text);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .menu-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .menu-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+
+        .btn-card-order {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn-card-order:hover {
+            background-color: var(--primary-green-hover);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 60px 5% 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 14px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div>📞 Yagona aloqa markazi: <strong>78 150 00 16</strong></div>
+            <div>📍 Toshkent shahri, O'zbekiston</div>
+        </div>
+        <div class="navbar">
+            <a href="index.html" class="logo">EVOS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Asosiy</a></li>
+                <li><a href="menu.html" class="active">Menyu</a></li>
+                <li><a href="branches.html">Filiallar</a></li>
+                <li><a href="about.html">Biz haqimizda</a></li>
+                <li><a href="contact.html">Aloqa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-order" onclick="location.href='order.html'">Buyurtma berish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+        <h1>Bizning <span>Menyu</span></h1>
+        <p>Mazali va sershira fast-food mahsulotlari</p>
+    </div>
+
+    <!-- Menu Section -->
+    <div class="menu-container">
+        <div class="menu-grid">
+            <!-- Card 1 -->
+            <div class="menu-card">
+                <div class="menu-img">Lavash Rasmi</div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Mol go'shtli lavash</h3>
+                    <p class="menu-desc">Nazokatli lavash xamiri, maxsus sous, mol go'shti, pomidor va pishloq.</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">36 000 so'm</span>
+                        <a href="order.html" class="btn-card-order">Buyurtma</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="menu-card">
+                <div class="menu-img">Burger Rasmi</div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Double Burger</h3>
+                    <p class="menu-desc">Ikki qavatli mol go'shtli kotlet, chedar pishlog'i, yangi sabzavotlar va sous.</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">42 000 so'm</span>
+                        <a href="order.html" class="btn-card-order">Buyurtma</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="menu-card">
+                <div class="menu-img">Hot-Dog Rasmi</div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Hot-Dog Classic</h3>
+                    <p class="menu-desc">Sershira sosiska, yumshoq bulochka, xantal, ketchup va mayonez.</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">18 000 so'm</span>
+                        <a href="order.html" class="btn-card-order">Buyurtma</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="menu-card">
+                <div class="menu-img">Shaurma Rasmi</div>
+                <div class="menu-content">
+                    <h3 class="menu-title">Tovuqli Shaurma</h3>
+                    <p class="menu-desc">Tovuq go'shti, sarimsoqli sous, bodring, pomidor va kartoshka fri.</p>
+                    <div class="menu-footer">
+                        <span class="menu-price">30 000 so'm</span>
+                        <a href="order.html" class="btn-card-order">Buyurtma</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>EVOS</h4>
+                <p style="color: #b0b0b0; font-size: 14px; margin-bottom: 15px;">O'zbekistondagi eng yirik va sevimli fast-food tarmoqlaridan biri.</p>
+                <p style="color: #fff; font-size: 14px;">Ish vaqti: 24/7</p>
+            </div>
+            <div class="footer-col">
+                <h4>Sahifalar</h4>
+                <ul>
+                    <li><a href="index.html">Asosiy sahifa</a></li>
+                    <li><a href="menu.html">Menyu</a></li>
+                    <li><a href="branches.html">Filiallar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mahsulotlar</h4>
+                <ul>
+                    <li><a href="menu.html">Lavash</a></li>
+                    <li><a href="menu.html">Burgerlar</a></li>
+                    <li><a href="menu.html">Hot-dog</a></li>
+                    <li><a href="menu.html">Ichimliklar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bog'lanish</h4>
+                <ul>
+                    <li><a href="#">Telefon: 78 150 00 16</a></li>
+                    <li><a href="#">Email: info@evos.uz</a></li>
+                    <li><a href="#">Toshkent sh., O'zbekiston</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EVOS. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+</body>
+</html>

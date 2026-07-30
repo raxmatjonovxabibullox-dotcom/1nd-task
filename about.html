@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evos - Biz haqimizda | Kompaniya tarixi</title>
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --primary-green-hover: #1b5e20;
+            --dark-color: #1A1A1A;
+            --light-bg: #F8F9FA;
+            --gray-text: #666666;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--dark-color);
+            color: var(--white);
+            font-size: 13px;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .btn-order {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary-green);
+        }
+
+        .page-banner p {
+            color: #b0b0b0;
+            font-size: 16px;
+        }
+
+        /* About Section */
+        .about-container {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+        }
+
+        .about-card h2 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            border-left: 4px solid var(--primary-green);
+            padding-left: 15px;
+        }
+
+        .about-card p {
+            color: var(--gray-text);
+            font-size: 16px;
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .feature-box {
+            background: var(--light-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-green);
+        }
+
+        .feature-box h3 {
+            font-size: 18px;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            font-size: 14px;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 60px 5% 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 14px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div>📞 Yagona aloqa markazi: <strong>78 150 00 16</strong></div>
+            <div>📍 Toshkent shahri, O'zbekiston</div>
+        </div>
+        <div class="navbar">
+            <a href="index.html" class="logo">EVOS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Asosiy</a></li>
+                <li><a href="menu.html">Menyu</a></li>
+                <li><a href="branches.html">Filiallar</a></li>
+                <li><a href="about.html" class="active">Biz haqimizda</a></li>
+                <li><a href="contact.html">Aloqa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-order" onclick="location.href='order.html'">Buyurtma berish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+        <h1>Biz <span>Haqimizda</span></h1>
+        <p>EVOS kompaniyasi tarixi va uning maqsadlari bilan tanishing</p>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-container">
+        <div class="about-card">
+            <h2>EVOS - O'zbekistondagi yetakchi fast-food tarmog'i</h2>
+            <p>EVOS o'z faoliyatini boshlagan ilk kunlaridanoq mijozlarga yuqori sifatli, mazali va xavfsiz fast-food mahsulotlarini yetkazib berishni o'z oldiga asosiy maqsad qilib qo'ygan.</p>
+            <p>Bugungi kunda mamlakatimiz bo'ylab ko'plab filiallarimiz faoliyat yuritmoqda va millionlab mijozlarning sevimli maskaniga aylangan. Biz doimo taomlarimiz mazasini yaxshilash va xizmat ko'rsatish sifatini oshirish ustida ishlaymiz.</p>
+            
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>Sifatli Mahsulot</h3>
+                    <p>Faqatgina saralangan va yangi masalliqlardan foydalanamiz.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Tezkor Xizmat</h3>
+                    <p>Buyurtmalaringiz o'z vaqtida va issiqligicha yetkaziladi.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>24/7 Xizmat</h3>
+                    <p>Siz uchun kunu tun tinimsiz faoliyat olib boramiz.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>EVOS</h4>
+                <p style="color: #b0b0b0; font-size: 14px; margin-bottom: 15px;">O'zbekistondagi eng yirik va sevimli fast-food tarmoqlaridan biri.</p>
+                <p style="color: #fff; font-size: 14px;">Ish vaqti: 24/7</p>
+            </div>
+            <div class="footer-col">
+                <h4>Sahifalar</h4>
+                <ul>
+                    <li><a href="index.html">Asosiy sahifa</a></li>
+                    <li><a href="menu.html">Menyu</a></li>
+                    <li><a href="branches.html">Filiallar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mahsulotlar</h4>
+                <ul>
+                    <li><a href="menu.html">Lavash</a></li>
+                    <li><a href="menu.html">Burgerlar</a></li>
+                    <li><a href="menu.html">Hot-dog</a></li>
+                    <li><a href="menu.html">Ichimliklar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bog'lanish</h4>
+                <ul>
+                    <li><a href="#">Telefon: 78 150 00 16</a></li>
+                    <li><a href="#">Email: info@evos.uz</a></li>
+                    <li><a href="#">Toshkent sh., O'zbekiston</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EVOS. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evos - Filiallar | Bizning manzillar</title>
+    <style>
+        :root {
+            --primary-green: #2E7D32;
+            --primary-green-hover: #1b5e20;
+            --dark-color: #1A1A1A;
+            --light-bg: #F8F9FA;
+            --gray-text: #666666;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--dark-color);
+            color: var(--white);
+            font-size: 13px;
+            padding: 8px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .btn-order {
+            background-color: var(--primary-green);
+            color: var(--white);
+            border: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Page Banner */
+        .page-banner {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .page-banner h1 {
+            font-size: 38px;
+            margin-bottom: 5px;
+        }
+
+        .page-banner h1 span {
+            color: var(--primary-green);
+        }
+
+        .page-banner p {
+            color: #b0b0b0;
+            font-size: 16px;
+        }
+
+        /* Branches Section */
+        .branches-container {
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .branches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .branch-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            border-top: 5px solid var(--primary-green);
+        }
+
+        .branch-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+
+        .branch-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .branch-info {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .branch-info li {
+            margin-bottom: 10px;
+            color: var(--gray-text);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .branch-info li strong {
+            color: var(--dark-color);
+        }
+
+        .btn-branch {
+            display: inline-block;
+            background-color: rgba(46, 125, 50, 0.1);
+            color: var(--primary-green);
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-branch:hover {
+            background-color: var(--primary-green);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 60px 5% 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 14px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div>📞 Yagona aloqa markazi: <strong>78 150 00 16</strong></div>
+            <div>📍 Toshkent shahri, O'zbekiston</div>
+        </div>
+        <div class="navbar">
+            <a href="index.html" class="logo">EVOS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Asosiy</a></li>
+                <li><a href="menu.html">Menyu</a></li>
+                <li><a href="branches.html" class="active">Filiallar</a></li>
+                <li><a href="about.html">Biz haqimizda</a></li>
+                <li><a href="contact.html">Aloqa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-order" onclick="location.href='order.html'">Buyurtma berish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+        <h1>Bizning <span>Filiallar</span></h1>
+        <p>O'zbekiston bo'ylab eng yaqin filiallarimizni toping</p>
+    </div>
+
+    <!-- Branches Section -->
+    <div class="branches-container">
+        <div class="branches-grid">
+            <!-- Branch 1 -->
+            <div class="branch-card">
+                <h3 class="branch-title">EVOS Chilonzor</h3>
+                <ul class="branch-info">
+                    <li>📍 <strong>Manzil:</strong> Chilonzor tumani, Bunyodkor ko'chasi</li>
+                    <li>🕒 <strong>Ish vaqti:</strong> 24/7 (Kunu tun)</li>
+                    <li>📞 <strong>Telefon:</strong> 78 150 00 16</li>
+                </ul>
+                <a href="order.html" class="btn-branch">Buyurtma berish</a>
+            </div>
+
+            <!-- Branch 2 -->
+            <div class="branch-card">
+                <h3 class="branch-title">EVOS Amir Temur</h3>
+                <ul class="branch-info">
+                    <li>📍 <strong>Manzil:</strong> Yunusobod tumani, Amir Temur shoh ko'chasi</li>
+                    <li>🕒 <strong>Ish vaqti:</strong> 24/7 (Kunu tun)</li>
+                    <li>📞 <strong>Telefon:</strong> 78 150 00 16</li>
+                </ul>
+                <a href="order.html" class="btn-branch">Buyurtma berish</a>
+            </div>
+
+            <!-- Branch 3 -->
+            <div class="branch-card">
+                <h3 class="branch-title">EVOS Beruniy</h3>
+                <ul class="branch-info">
+                    <li>📍 <strong>Manzil:</strong> Shayxontohur tumani, Beruniy ko'chasi</li>
+                    <li>🕒 <strong>Ish vaqti:</strong> 24/7 (Kunu tun)</li>
+                    <li>📞 <strong>Telefon:</strong> 78 150 00 16</li>
+                </ul>
+                <a href="order.html" class="btn-branch">Buyurtma berish</a>
+            </div>
+
+            <!-- Branch 4 -->
+            <div class="branch-card">
+                <h3 class="branch-title">EVOS Qo'yliq</h3>
+                <ul class="branch-info">
+                    <li>📍 <strong>Manzil:</strong> Mirobod tumani, Qo'yliq bozori yaqinida</li>
+                    <li>🕒 <strong>Ish vaqti:</strong> 24/7 (Kunu tun)</li>
+                    <li>📞 <strong>Telefon:</strong> 78 150 00 16</li>
+                </ul>
+                <a href="order.html" class="btn-branch">Buyurtma berish</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>EVOS</h4>
+                <p style="color: #b0b0b0; font-size: 14px; margin-bottom: 15px;">O'zbekistondagi eng yirik va sevimli fast-food tarmoqlaridan biri.</p>
+                <p style="color: #fff; font-size: 14px;">Ish vaqti: 24/7</p>
+            </div>
+            <div class="footer-col">
+                <h4>Sahifalar</h4>
+                <ul>
+                    <li><a href="index.html">Asosiy sahifa</a></li>
+                    <li><a href="menu.html">Menyu</a></li>
+                    <li><a href="branches.html">Filiallar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mahsulotlar</h4>
+                <ul>
+                    <li><a href="menu.html">Lavash</a></li>
+                    <li><a href="menu.html">Burgerlar</a></li>
+                    <li><a href="menu.html">Hot-dog</a></li>
+                    <li><a href="menu.html">Ichimliklar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bog'lanish</h4>
+                <ul>
+                    <li><a href="#">Telefon: 78 150 00 16</a></li>
+                    <li><a href="#">Email: info@evos.uz</a></li>
+                    <li><a href="#">Toshkent sh., O'zbekiston</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EVOS. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+</body>
+</html>

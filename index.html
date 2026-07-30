@@ -3,8 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Random Sayt</title>
+    <title>Evos - Mazali va tezkor fast-food</title>
     <style>
+        :root {
+            --primary-green: #2E7D32;
+            --primary-green-hover: #1b5e20;
+            --dark-color: #1A1A1A;
+            --light-bg: #F8F9FA;
+            --gray-text: #666666;
+            --white: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -13,95 +23,366 @@
         }
 
         body {
-            height: 100vh;
+            background-color: var(--light-bg);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--white);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .top-bar {
+            background: var(--dark-color);
+            color: var(--white);
+            font-size: 13px;
+            padding: 8px 5%;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            transition: background 0.5s ease;
         }
 
-        .card {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(10px);
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-            border: 1px solid rgba(255, 255, 255, 0.18);
-            max-width: 400px;
-            width: 90%;
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
         }
 
-        h1 {
-            color: #ffffff;
-            font-size: 24px;
-            margin-bottom: 20px;
-            min-height: 60px;
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary-green);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: var(--transition);
         }
 
-        button {
-            background-color: #ffffff;
-            color: #333333;
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .btn-order {
+            background-color: var(--primary-green);
+            color: var(--white);
             border: none;
-            padding: 12px 25px;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-order:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: var(--white);
+            padding: 90px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 500px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-green);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #b0b0b0;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            background-color: var(--primary-green);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 50px;
             font-size: 16px;
             font-weight: bold;
-            border-radius: 50px;
+            border: none;
             cursor: pointer;
-            transition: transform 0.2s, background-color 0.2s;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.4);
         }
 
-        button:hover {
-            transform: scale(1.05);
-            background-color: #f0f0f0;
+        .hero-btn:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-3px);
         }
 
-        button:active {
-            transform: scale(0.95);
+        /* Features Section */
+        .features-container {
+            padding: 60px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--primary-green);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(46, 125, 50, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: var(--gray-text);
+            font-size: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white);
+            padding: 60px 5% 30px;
+            margin-top: 60px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer-col h4 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #b0b0b0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 14px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="card">
-        <h1 id="quote">Tugmani bosing va tasodifiy natijani ko'ring!</h1>
-        <button onclick="generateRandom()">Random qilish</button>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div>📞 Yagona aloqa markazi: <strong>78 150 00 16</strong></div>
+            <div>📍 Toshkent shahri, O'zbekiston</div>
+        </div>
+        <div class="navbar">
+            <a href="index.html" class="logo">EVOS</a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Asosiy</a></li>
+                <li><a href="menu.html">Menyu</a></li>
+                <li><a href="branches.html">Filiallar</a></li>
+                <li><a href="about.html">Biz haqimizda</a></li>
+                <li><a href="contact.html">Aloqa</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="btn-order" onclick="location.href='order.html'">Buyurtma berish</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Mazali va xasisliksiz <span>EVOS</span> taomlari</h1>
+            <p>Sevimli lavashlarimiz, burgerlar va tansiq yeguliklarimiz endi yanada yaqinroq va tezroq yetkazib beriladi!</p>
+            <button class="hero-btn" onclick="location.href='menu.html'">Menyuni ko'rish</button>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <div class="features-container">
+        <h2 class="section-title">Nega aynan <span>EVOS</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Tezkor Yetkazib Berish</h3>
+                <p>Buyurtmangiz belgilangan vaqtda issiq va yangi holatda eshigingizgacha yetkaziladi.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>Yuqori Sifat</h3>
+                <p>Faqatgina eng sara, yangi va tabiiy masalliqlardan foydalangan holda tayyorlaymiz.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">😋</div>
+                <h3>Unikal Ta'm</h3>
+                <p>O'zgacha retseptlar asosida tayyorlanadigan sevimli lavash va burgerlarimiz mazasi.</p>
+            </div>
+        </div>
     </div>
 
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>EVOS</h4>
+                <p style="color: #b0b0b0; font-size: 14px; margin-bottom: 15px;">O'zbekistondagi eng yirik va sevimli fast-food tarmoqlaridan biri.</p>
+                <p style="color: #fff; font-size: 14px;">Ish vaqti: 24/7</p>
+            </div>
+            <div class="footer-col">
+                <h4>Sahifalar</h4>
+                <ul>
+                    <li><a href="index.html">Asosiy sahifa</a></li>
+                    <li><a href="menu.html">Menyu</a></li>
+                    <li><a href="branches.html">Filiallar</a></li>
+                    <li><a href="about.html">Biz haqimizda</a></li>
+                    <li><a href="contact.html">Aloqa</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Mahsulotlar</h4>
+                <ul>
+                    <li><a href="menu.html">Lavash</a></li>
+                    <li><a href="menu.html">Burgerlar</a></li>
+                    <li><a href="menu.html">Hot-dog</a></li>
+                    <li><a href="menu.html">Ichimliklar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Bog'lanish</h4>
+                <ul>
+                    <li><a href="#">Telefon: 78 150 00 16</a></li>
+                    <li><a href="#">Email: info@evos.uz</a></li>
+                    <li><a href="#">Toshkent sh., O'zbekiston</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 EVOS. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
     <script>
-        // Tasodifiy matnlar ro'yxati
-        const quotes = [
-            "Bugun siz uchun omadli kun bo'lishi mumkin! 🌟",
-            "Yangi bilimlar olishdan aslo to'xtamang! 🚀",
-            "Harakatda barak bor! 💪",
-            "Muvaffaqiyat - bu kichik qadamlarning yig'indisi. 🎯",
-            "Yaxshi kayfiyat doimo hamrohingiz bo'lsin! 😊"
-        ];
-
-        // Tasodifiy rang yaratish funksiyasi
-        function getRandomColor() {
-            const letters = '0123456789ABCDEF';
-            let color = '#';
-            for (let i = 0; i < 6; i++) {
-                color += letters[Math.floor(Math.random() * 16)];
-            }
-            return color;
-        }
-
-        // Asosiy random funksiyasi
-        function generateRandom() {
-            // 1. Matnni o'zgartirish
-            const randomIndex = Math.floor(Math.random() * quotes.length);
-            document.getElementById('quote').innerText = quotes[randomIndex];
-
-            // 2. Fon rangini tasodifiy gradientga o'zgartirish
-            const color1 = getRandomColor();
-            const color2 = getRandomColor();
-            document.body.style.background = `linear-gradient(135deg, ${color1}, ${color2})`;
-        }
+        console.log("Evos asosiy sahifasi muvaffaqiyatli to'g'irlandi va to'ldirildi!");
     </script>
-
 </body>
 </html>
